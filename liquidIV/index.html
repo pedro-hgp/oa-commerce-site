@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Liquid I.V. | P&amp;L e SKUs | OA-Commerce</title>
+<meta name="description" content="Estudo OA-Commerce para Liquid I.V.: P&amp;L de compra e revenda e cadastro de SKUs.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0f172a;--mut:#475569;--ac:#fcf909;--ac2:#e3e000;--dk:#0b1020;--acd:#6b6a00;--alt:#f8fafc;--ln:#e2e8f0;--r:14px;--red:#b91c1c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.96);backdrop-filter:blur(8px);border-bottom:1px solid #1e293b}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo-svg{height:40px;width:auto;display:block}
+.links{display:flex;gap:22px;font-weight:500;color:#cbd5e1;font-size:15px}.links a:hover{color:var(--ac)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:var(--dk);font-weight:600;padding:8px 16px;font-size:14px;border-radius:999px;border:2px solid var(--ac);transition:.2s}
+.btn:hover{background:var(--ac2);border-color:var(--ac2)}
+.hero{padding:72px 0 64px;background:radial-gradient(900px 420px at 85% -10%,rgba(252,249,9,.14),transparent),var(--dk);color:#fff}
+.eyebrow{display:inline-block;color:var(--ac);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.1;letter-spacing:-.02em;font-weight:800;max-width:880px}
+.lead{font-size:clamp(17px,2.2vw,20px);color:#cbd5e1;max-width:720px;margin:20px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:28px}
+.chips li{border:1px solid #334155;background:rgba(255,255,255,.06);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#e2e8f0}
+.sec{padding:64px 0}.alt{background:var(--alt)}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.01em;font-weight:800}
+.sub{color:var(--mut);max-width:760px;margin:12px 0 28px;font-size:16px}
+h3{font-size:19px;font-weight:800;margin:36px 0 6px}
+.kpis{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:0 0 32px}
+.kpi{background:#fff;border:1px solid var(--ln);border-top:4px solid var(--ac);border-radius:var(--r);padding:20px 22px}
+.kpi span{display:block;color:var(--mut);font-size:14px;font-weight:600}
+.kpi strong{display:block;font-size:30px;font-weight:800;line-height:1.2;margin:4px 0}
+.kpi em{font-style:normal;color:var(--acd);font-weight:700;font-size:14px}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--ln);border-radius:var(--r);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--ln)}
+thead th{background:var(--dk);color:#fff;font-weight:600;font-size:13px;position:sticky;top:0;white-space:normal;vertical-align:bottom}
+thead th:first-child,.data thead th:nth-child(2){text-align:left}
+.data thead th{vertical-align:bottom}
+tbody th{text-align:left;font-weight:500;background:#fff;position:sticky;left:0}
+.pl tbody th{min-width:250px}
+tr.tot td,tr.tot th{font-weight:700;background:#f1f5f9}
+tr.sub td,tr.sub th{color:var(--mut);font-style:italic;font-size:13.5px}
+tr.gap td{padding:4px;background:var(--alt)}
+tr.hl-rev td,tr.hl-rev th{background:var(--ac);color:var(--dk);font-weight:800}
+tr.hl-mc td,tr.hl-mc th{background:#fffde0;font-weight:800;border-top:2px solid var(--dk)}
+tr.hl-ml td,tr.hl-ml th{background:#fff9a8;font-weight:800;border-top:2px solid var(--dk)}
+tr.hl-rep td,tr.hl-rep th{background:var(--dk);color:var(--ac);font-weight:800}
+.compact th,.compact td{padding:9px 7px;font-size:13px}
+.compact tbody th{white-space:normal;min-width:190px}
+td.neg{color:var(--red)}
+tr.hl-rep td.neg,tr.hl-rev td.neg{color:inherit}
+.pl td:nth-child(7),.pl th:nth-child(7){border-left:2px solid var(--ln)}
+.data td.txt{text-align:left;color:var(--mut)}
+.data tr.disc td,.data tr.disc th{color:#64748b;background:#f8fafc}
+.data tbody tr:hover td,.data tbody tr:hover th{background:#fffde0}
+.avgs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:24px}
+.avg{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:14px 18px}
+.avg span{display:block;color:var(--mut);font-size:13px}.avg strong{font-size:22px;font-weight:800}
+.note{margin-top:20px;color:var(--mut);font-size:14px;max-width:900px;border-left:4px solid var(--ac);padding-left:14px}
+.foot{background:var(--dk);color:#cbd5e1;padding:28px 0;font-size:14px}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.foot a:hover{color:var(--ac)}
+@media(max-width:760px){.links{display:none}.hero{padding:48px 0 40px}.sec{padding:44px 0}th,td{padding:9px 10px;font-size:13.5px}.pl tbody th{min-width:190px}}
+@media print{.nav{position:static}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+<a href="https://oa-commerce.com/" aria-label="Oferta Ativa"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="251 852 1379 700" role="img" aria-label="OA"><g transform="translate(0.000000,2480.000000) scale(0.100000,-0.100000)" fill="#fcf909">
+<path d="M6219 16070 c-8 -5 -85 -23 -170 -41 -313 -64 -569 -182 -812 -373
+-205 -160 -602 -550 -1248 -1226 -229 -239 -562 -579 -741 -755 -184 -181
+-342 -346 -365 -380 -49 -74 -95 -163 -117 -233 -10 -29 -26 -57 -37 -62 -18
+-10 -19 -23 -19 -180 0 -157 1 -169 19 -175 13 -4 35 -45 71 -135 29 -72 66
+-149 82 -172 44 -62 90 -108 107 -108 9 0 549 532 1201 1183 652 651 1289
+1282 1415 1403 218 209 235 223 325 267 358 176 783 145 1096 -78 64 -46 1364
+-1351 1364 -1369 0 -10 -280 -291 -518 -521 l-82 -80 -723 722 c-553 554 -729
+724 -752 729 -29 5 -59 -23 -645 -604 -338 -335 -946 -946 -1350 -1357 -404
+-411 -754 -760 -777 -776 -86 -60 -122 -15 513 -651 313 -313 698 -695 855
+-847 250 -244 301 -288 415 -364 156 -103 300 -180 454 -242 736 -296 1572
+-208 2235 233 239 159 518 419 1071 994 202 211 534 550 739 753 388 387 412
+416 468 555 76 193 76 456 0 647 -45 113 -133 235 -182 254 -23 9 -101 -66
+-1230 -1194 -1134 -1133 -1212 -1208 -1314 -1276 -297 -196 -606 -283 -956
+-268 -234 10 -426 59 -636 162 -115 56 -215 119 -301 189 -28 23 -259 252
+-514 509 l-462 467 360 368 c198 202 560 566 804 810 l443 442 435 -435 435
+-435 -95 -97 c-52 -54 -209 -214 -349 -355 l-254 -256 17 -27 c25 -38 130
+-112 221 -156 123 -59 218 -81 360 -81 146 1 238 22 373 87 l94 45 1030 1022
+c926 920 1029 1025 1024 1048 -9 37 -1923 1940 -2041 2029 -243 182 -460 282
+-740 341 -82 18 -165 38 -184 46 -39 16 -385 20 -412 4z"/>
+</g><g transform="translate(0.000000,2480.000000) scale(0.100000,-0.100000)" fill="#ffffff">
+<path d="M12310 14250 c-225 -31 -424 -105 -600 -223 -96 -64 -283 -251 -347
+-347 -172 -257 -253 -549 -253 -912 0 -559 217 -997 628 -1265 252 -166 591
+-243 937 -214 394 32 686 165 928 421 l85 90 11 -31 c20 -58 101 -167 175
+-236 205 -191 470 -272 800 -244 341 29 623 147 838 349 38 36 70 63 73 61 2
+-3 15 -74 30 -159 14 -85 27 -165 30 -177 l5 -23 230 0 230 0 0 930 c0 594 -4
+965 -11 1027 -35 315 -211 615 -461 784 -128 87 -296 146 -484 170 -122 15
+-461 6 -604 -16 -194 -30 -465 -104 -605 -166 l-45 -20 0 -230 c0 -197 2 -230
+15 -236 9 -3 50 10 93 30 234 106 487 157 782 157 555 0 766 -167 796 -627 l7
+-103 -432 0 c-444 0 -553 -6 -726 -42 -153 -31 -332 -100 -417 -159 l-26 -19
+-6 77 c-12 145 -45 324 -81 430 -158 471 -524 798 -1013 904 -76 16 -142 21
+-307 24 -115 2 -239 0 -275 -5z m481 -493 c161 -42 313 -129 429 -248 109
+-110 183 -258 221 -439 27 -127 32 -416 10 -540 -58 -323 -221 -547 -495 -680
+-143 -69 -215 -84 -411 -84 -156 0 -177 3 -260 28 -49 15 -127 47 -172 71
+-331 175 -482 460 -483 907 0 426 135 704 430 883 89 53 242 109 340 124 104
+16 281 6 391 -22z m2799 -1369 l0 -233 -76 -73 c-80 -76 -218 -174 -315 -223
+-162 -81 -292 -112 -479 -112 -350 -1 -535 116 -572 363 -35 236 93 393 379
+466 145 37 216 41 656 43 l407 1 0 -232z"/>
+</g></svg></a>
+<nav class="links"><a href="#pl">P&amp;L Revenda</a><a href="#skus">SKUs</a></nav>
+<a href="mailto:sales@oa-commerce.com" class="btn">Fale conosco</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Estudo OA-Commerce</p>
+<h1>Liquid I.V. nos marketplaces: P&amp;L de revenda e SKUs</h1>
+<p class="lead">Material de apoio para a Unilever: o P&amp;L de compra e revenda (DRE) por canal e o cadastro de SKUs com custo, preço, comissões e logística.</p>
+<ul class="chips"><li>Mercado Livre</li><li>Netshoes</li><li>Decathlon</li><li>Shopee</li><li>TikTok Shop</li></ul>
+</div></section>
+
+<section class="sec" id="pl"><div class="wrap">
+<h2>P&amp;L Revenda</h2>
+<p class="sub">P&amp;L compra e revenda: OA compra da Unilever e vende nos canais, Jan a Jun.</p>
+<div class="kpis"><div class="kpi"><span>Faturamento</span><strong>R$ 2.312.712</strong><em>Jan a Jun, 5 canais</em></div><div class="kpi"><span>Margem de contribuição</span><strong>R$ 191.804</strong><em>8,3% do faturamento</em></div><div class="kpi"><span>Margem líquida OA</span><strong>R$ 150.439</strong><em>6,5% do faturamento</em></div><div class="kpi"><span>Repasse à Unilever</span><strong>R$ 947.670</strong><em>41,0% do faturamento</em></div></div>
+<div class="scroll"><table class="pl"><thead><tr><th>R$ (Jan a Jun)</th><th>Mercado Livre</th><th>Netshoes</th><th>Decathlon</th><th>Shopee</th><th>TikTok Shop</th><th>Total</th><th>%PART</th></tr></thead><tbody><tr class="hl-rev"><th scope="row">Faturamento</th><td>901.500</td><td>189.140</td><td>139.140</td><td>362.160</td><td>720.772</td><td>2.312.712</td><td></td></tr><tr class=""><th scope="row">Ticket médio por unidade (R$)</th><td>127,89</td><td>127,89</td><td>127,89</td><td>127,89</td><td>127,89</td><td>127,89</td><td></td></tr><tr class=""><th scope="row">Volume (unidades)</th><td>7.049</td><td>1.479</td><td>1.088</td><td>2.832</td><td>5.636</td><td>18.084</td><td></td></tr><tr class=""><th scope="row">(-) Impostos de saída</th><td class="neg">(235.292)</td><td class="neg">(49.366)</td><td class="neg">(36.316)</td><td class="neg">(94.886)</td><td class="neg">(186.680)</td><td class="neg">(602.538)</td><td class="neg">(26,1%)</td></tr><tr class="tot"><th scope="row">Faturamento líquido</th><td>666.209</td><td>139.774</td><td>102.824</td><td>267.274</td><td>534.092</td><td>1.710.174</td><td></td></tr><tr class=""><th scope="row">(-) Custo líquido da mercadoria</th><td class="neg">(369.575)</td><td class="neg">(77.539)</td><td class="neg">(57.041)</td><td class="neg">(148.470)</td><td class="neg">(295.485)</td><td class="neg">(948.110)</td><td class="neg">(41,0%)</td></tr><tr class=""><th scope="row">(-) Comissões e tarifas do canal</th><td class="neg">(108.180)</td><td class="neg">(41.440)</td><td class="neg">(25.045)</td><td class="neg">(107.339)</td><td class="neg">(77.062)</td><td class="neg">(359.065)</td><td class="neg">(15,5%)</td></tr><tr class=""><th scope="row">(-) Frete</th><td class="neg">(95.559)</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="neg">(95.559)</td><td class="neg">(4,1%)</td></tr><tr class=""><th scope="row">(-) Ads</th><td class="neg">(45.075)</td><td class="neg">(9.457)</td><td class="neg">(6.957)</td><td class="neg">(18.108)</td><td class="neg">(36.039)</td><td class="neg">(115.636)</td><td class="neg">(5,0%)</td></tr><tr class="tot"><th scope="row">Custo de vender</th><td class="neg">(618.389)</td><td class="neg">(128.436)</td><td class="neg">(89.043)</td><td class="neg">(273.916)</td><td class="neg">(408.585)</td><td class="neg">(1.518.369)</td><td class="neg">(65,7%)</td></tr><tr class="hl-mc"><th scope="row">Margem de contribuição</th><td>47.819</td><td>11.339</td><td>13.781</td><td class="neg">(6.642)</td><td>125.507</td><td>191.804</td><td>8,3%</td></tr><tr class="sub"><th scope="row">% do faturamento</th><td>5,3%</td><td>6,0%</td><td>9,9%</td><td class="neg">(1,8%)</td><td>17,4%</td><td>8,3%</td><td></td></tr><tr class=""><th scope="row">(-) Manuseio no CD</th><td class="neg">(9.598)</td><td class="neg">(4.491)</td><td class="neg">(3.304)</td><td class="neg">(3.856)</td><td class="neg">(17.113)</td><td class="neg">(38.361)</td><td class="neg">(1,7%)</td></tr><tr class=""><th scope="row">(-) Armazenagem</th><td class="neg">(1.171)</td><td class="neg">(246)</td><td class="neg">(181)</td><td class="neg">(470)</td><td class="neg">(936)</td><td class="neg">(3.004)</td><td class="neg">(0,1%)</td></tr><tr class="hl-ml"><th scope="row">Margem líquida OA</th><td>37.051</td><td>6.602</td><td>10.297</td><td class="neg">(10.968)</td><td>107.458</td><td>150.439</td><td>6,5%</td></tr><tr class="sub"><th scope="row">% do faturamento</th><td>4,1%</td><td>3,5%</td><td>7,4%</td><td class="neg">(3,0%)</td><td>14,9%</td><td>6,5%</td><td></td></tr><tr class=""><th scope="row">Comissão OA Commerce</th><td>58.470</td><td>12.267</td><td>9.024</td><td>23.489</td><td>46.748</td><td>150.000</td><td></td></tr><tr class=""><th scope="row">Recomposição</th><td class="neg">(21.420)</td><td class="neg">(5.665)</td><td>1.272</td><td class="neg">(34.457)</td><td>60.709</td><td>439</td><td>0,0%</td></tr><tr class="gap"><td colspan="8"></td></tr><tr class="hl-rep"><th scope="row">Repasse à Unilever</th><td>390.995</td><td>83.204</td><td>55.769</td><td>182.927</td><td>234.775</td><td>947.670</td><td></td></tr><tr class="sub"><th scope="row">Repasse % do faturamento</th><td>43,4%</td><td>44,0%</td><td>40,1%</td><td>50,5%</td><td>32,6%</td><td>41,0%</td><td></td></tr></tbody></table></div>
+<p class="note">Valores em R$, de janeiro a junho. Números entre parênteses são deduções ou resultado negativo.</p>
+</div></section>
+
+<section class="sec alt" id="skus"><div class="wrap">
+<h2>SKUs</h2>
+<p class="sub">SKUs Liquid I.V. da ficha de cadastro Evolue. Custo e preço sugerido vêm da ficha enviada pela Unilever. O mix de volume é uma premissa: os três pouches de 16 sachês têm peso 1 e as três caixas de 8 foram descontinuadas (peso 0).</p>
+<h3>Custo, preço e mix</h3>
+<div class="scroll"><table class="data "><thead><tr><th>Código</th><th>Produto</th><th>Custo unitário s/ST (R$)</th><th>Preço de venda usado (R$)</th><th>Custo líquido de créditos (R$)</th><th>Mix de volume (peso)</th><th>Preço / custo (x)</th><th>Preço sugerido da ficha (R$)</th><th>Preço de mercado no ML, com Full (R$)</th></tr></thead><tbody><tr class=""><td class="txt">64878586</td><th scope="row">Frutas Tropicais, pouch 16 un (256g)</th><td class="">71,01</td><td class="">127,89</td><td class="">52,43</td><td class="">1</td><td class="">1,80x</td><td class="">127,89</td><td class="">125,28</td></tr><tr class=""><td class="txt">64878583</td><th scope="row">Limão, pouch 16 un (256g)</th><td class="">71,01</td><td class="">127,89</td><td class="">52,43</td><td class="">1</td><td class="">1,80x</td><td class="">127,89</td><td class="">125,28</td></tr><tr class=""><td class="txt">64878584</td><th scope="row">Tangerina, pouch 16 un (256g)</th><td class="">71,01</td><td class="">127,89</td><td class="">52,43</td><td class="">1</td><td class="">1,80x</td><td class="">127,89</td><td class="">125,28</td></tr><tr class="disc"><td class="txt">64971014</td><th scope="row">Frutas Tropicais, caixa 8 un (descontinuado)</th><td class="">40,05</td><td class="">66,98</td><td class="">30,14</td><td class="">0</td><td class="">1,67x</td><td class="">66,98</td><td class="">63,77</td></tr><tr class="disc"><td class="txt">65684796</td><th scope="row">Pêssego Zero Açúcar, caixa 8 un (descontinuado)</th><td class="">44,45</td><td class="">74,34</td><td class="">33,45</td><td class="">0</td><td class="">1,67x</td><td class="">74,34</td><td class="">66,64</td></tr><tr class="disc"><td class="txt">65684808</td><th scope="row">Manga com Abacaxi Zero Açúcar, caixa 8 un (descontinuado)</th><td class="">44,45</td><td class="">74,34</td><td class="">33,45</td><td class="">0</td><td class="">1,67x</td><td class="">74,34</td><td class="">66,64</td></tr></tbody></table></div>
+<div class="avgs"><div class="avg"><span>Preço sugerido médio ponderado (R$/un)</span><strong>R$ 127,89</strong></div><div class="avg"><span>Custo unitário médio ponderado (R$/un)</span><strong>R$ 71,01</strong></div><div class="avg"><span>Custo líquido médio ponderado (R$/un)</span><strong>R$ 52,43</strong></div><div class="avg"><span>Comissão TikTok média ponderada (R$/un)</span><strong>R$ 13,67</strong></div><div class="avg"><span>Comissão Shopee média ponderada (R$/un)</span><strong>R$ 37,90</strong></div><div class="avg"><span>Manuseio Full médio ponderado (R$/un)</span><strong>R$ 1,06</strong></div></div>
+<h3>Comissões por canal</h3>
+<div class="scroll"><table class="data "><thead><tr><th>Código</th><th>Produto</th><th>TikTok: comissão (%)</th><th>TikTok: taxa por item (R$)</th><th>TikTok: comissão por unidade (R$)</th><th>Shopee: comissão (%)</th><th>Shopee: taxa por item (R$)</th><th>Shopee: comissão por unidade (R$)</th></tr></thead><tbody><tr class=""><td class="txt">64878586</td><th scope="row">Frutas Tropicais, pouch 16 un (256g)</th><td class="">6,0%</td><td class="">6,00</td><td class="">13,67</td><td class="">14,0%</td><td class="">20,00</td><td class="">37,90</td></tr><tr class=""><td class="txt">64878583</td><th scope="row">Limão, pouch 16 un (256g)</th><td class="">6,0%</td><td class="">6,00</td><td class="">13,67</td><td class="">14,0%</td><td class="">20,00</td><td class="">37,90</td></tr><tr class=""><td class="txt">64878584</td><th scope="row">Tangerina, pouch 16 un (256g)</th><td class="">6,0%</td><td class="">6,00</td><td class="">13,67</td><td class="">14,0%</td><td class="">20,00</td><td class="">37,90</td></tr><tr class="disc"><td class="txt">64971014</td><th scope="row">Frutas Tropicais, caixa 8 un (descontinuado)</th><td class="">6,0%</td><td class="">6,00</td><td class="">10,02</td><td class="">20,0%</td><td class="">4,50</td><td class="">17,90</td></tr><tr class="disc"><td class="txt">65684796</td><th scope="row">Pêssego Zero Açúcar, caixa 8 un (descontinuado)</th><td class="">6,0%</td><td class="">6,00</td><td class="">10,46</td><td class="">20,0%</td><td class="">4,50</td><td class="">19,37</td></tr><tr class="disc"><td class="txt">65684808</td><th scope="row">Manga com Abacaxi Zero Açúcar, caixa 8 un (descontinuado)</th><td class="">6,0%</td><td class="">6,00</td><td class="">10,46</td><td class="">20,0%</td><td class="">4,50</td><td class="">19,37</td></tr></tbody></table></div>
+<h3>Dimensões, pallet e logística</h3>
+<div class="scroll"><table class="data compact"><thead><tr><th>Código</th><th>Produto</th><th>Comprimento da unidade (cm)</th><th>Largura da unidade (cm)</th><th>Altura da unidade (cm)</th><th>Volume da unidade (cm³)</th><th>Unidades por pallet</th><th>Pallets médios em estoque</th><th>Pallets vendidos no período</th><th>Peso bruto da unidade (kg)</th><th>Peso por pallet (kg)</th><th>Itens por caixa master (ficha)</th><th>Manuseio Full por unidade (R$)</th></tr></thead><tbody><tr class=""><td class="txt">64878586</td><th scope="row">Frutas Tropicais, pouch 16 un (256g)</th><td class="">22,86</td><td class="">20,54</td><td class="">8,89</td><td class="">4.174</td><td class="">301</td><td class="">3,3</td><td class="">20,0</td><td class="">0,318</td><td class="">95,7</td><td class="">16</td><td class="">1,06</td></tr><tr class=""><td class="txt">64878583</td><th scope="row">Limão, pouch 16 un (256g)</th><td class="">22,86</td><td class="">20,54</td><td class="">8,89</td><td class="">4.174</td><td class="">301</td><td class="">3,3</td><td class="">20,0</td><td class="">0,318</td><td class="">95,7</td><td class="">16</td><td class="">1,06</td></tr><tr class=""><td class="txt">64878584</td><th scope="row">Tangerina, pouch 16 un (256g)</th><td class="">22,86</td><td class="">20,54</td><td class="">8,89</td><td class="">4.174</td><td class="">301</td><td class="">3,3</td><td class="">20,0</td><td class="">0,318</td><td class="">95,7</td><td class="">16</td><td class="">1,06</td></tr><tr class="disc"><td class="txt">64971014</td><th scope="row">Frutas Tropicais, caixa 8 un (descontinuado)</th><td class="">14,65</td><td class="">7,03</td><td class="">7,67</td><td class="">790</td><td class="">1.595</td><td class="">-</td><td class="">-</td><td class="">0,155</td><td class="">247,2</td><td class="">12</td><td class="">1,42</td></tr><tr class="disc"><td class="txt">65684796</td><th scope="row">Pêssego Zero Açúcar, caixa 8 un (descontinuado)</th><td class="">14,65</td><td class="">7,03</td><td class="">7,67</td><td class="">790</td><td class="">1.595</td><td class="">-</td><td class="">-</td><td class="">0,105</td><td class="">167,5</td><td class="">12</td><td class="">1,42</td></tr><tr class="disc"><td class="txt">65684808</td><th scope="row">Manga com Abacaxi Zero Açúcar, caixa 8 un (descontinuado)</th><td class="">14,65</td><td class="">7,03</td><td class="">7,67</td><td class="">790</td><td class="">1.595</td><td class="">-</td><td class="">-</td><td class="">0,105</td><td class="">167,5</td><td class="">12</td><td class="">1,42</td></tr></tbody></table></div>
+<p class="note">Preço de mercado: pesquisa no Mercado Livre de 19/11/2026 (arquivo ml-pesquisa-liquidz-liquidiv-2026-11-19.xlsx), menor preço com Full entre os anúncios do Liquid I.V. Hydramulti com vendas visíveis. Pouch de 16: R$ 125,28 (Sages e LIQUID I.V., usado para os 3 sabores). Caixa de 8 Frutas Tropicais: R$ 63,77 (Sages). Caixa de 8 Pêssego e Manga: R$ 66,64 (MDG).</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><span>Oferta Ativa © 2026 · Desde 2025</span><span><a href="mailto:sales@oa-commerce.com">sales@oa-commerce.com</a> · <a href="https://wa.me/5511998863940" target="_blank" rel="noopener">WhatsApp +55 11 99886-3940</a> · <a href="https://instagram.com/lojaofertaativa" target="_blank" rel="noopener">Instagram @lojaofertaativa</a></span><span>Operação completa em marketplaces</span></div></footer>
+</body>
+</html>
